@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Support technique</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #003366;
+            border-bottom: 2px solid #003366;
+            padding-bottom: 10px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: inline-block;
+            width: 200px;
+            font-weight: bold;
+        }
+        input[type="text"], textarea, select {
+            width: 300px;
+            padding: 5px;
+            border: 1px solid #ccc;
+        }
+        textarea {
+            height: 100px;
+            vertical-align: top;
+        }
+        button {
+            background-color: #003366;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            margin-left: 200px;
+        }
+        button:hover {
+            background-color: #005599;
+        }
+        .confirmation {
+            background-color: #e6f7e6;
+            border: 1px solid #00cc00;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .confirmation h2 {
+            color: #006600;
+        }
+    </style>
+</h:head>
+<h:body>
+    <h1>Support technique</h1>
+
+    <form action="support/TechSupportServlet" method="post">
+        <div class="form-group">
+            <label for="prenom">Prénom:</label>
+            <input type="text" id="prenom" name="prenom" required="required" />
+        </div>
+
+        <div class="form-group">
+            <label for="nom">Nom:</label>
+            <input type="text" id="nom" name="nom" required="required" />
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="text" id="email" name="email" required="required" />
+        </div>
+
+        <div class="form-group">
+            <label for="telephone">Téléphone:</label>
+            <input type="text" id="telephone" name="telephone" required="required" />
+        </div>
+
+        <div class="form-group">
+            <label for="logiciel">Logiciel:</label>
+            <select id="logiciel" name="logiciel">
+                <option value="Microsoft Excel">Microsoft Excel</option>
+                <option value="Microsoft Word">Microsoft Word</option>
+                <option value="Microsoft PowerPoint">Microsoft PowerPoint</option>
+                <option value="Outlook">Outlook</option>
+                <option value="Autre">Autre</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="systeme">Système d'exploitation:</label>
+            <select id="systeme" name="systemeExploitation">
+                <option value="Windows">Windows</option>
+                <option value="Linux">Linux</option>
+                <option value="macOS">macOS</option>
+                <option value="Autre">Autre</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description du problème:</label>
+            <textarea id="description" name="descriptionProbleme" required="required"></textarea>
+        </div>
+
+        <button type="submit">Soumettre la requête</button>
+    </form>
+</h:body>
+</html>
