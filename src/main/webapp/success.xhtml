@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Inscription réussie</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .success-message {
+            background-color: #c8e6c9;
+            color: #2e7d32;
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            text-align: center;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .success-message h2 {
+            margin-top: 0;
+        }
+        
+        .user-info {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        
+        .user-info h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        
+        .info-row {
+            margin: 10px 0;
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: #555;
+            display: inline-block;
+            width: 120px;
+        }
+        
+        .info-value {
+            color: #333;
+        }
+        
+        .btn-back {
+            background-color: #2196F3;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-back:hover {
+            background-color: #1976D2;
+        }
+        
+        .button-group {
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</h:head>
+<h:body>
+    <div class="container">
+        <div class="success-message">
+            <h2>✓ Inscription réussie !</h2>
+            <p>Votre compte a été créé avec succès.</p>
+        </div>
+        
+        <div class="user-info">
+            <h3>Récapitulatif de vos informations :</h3>
+            
+            <div class="info-row">
+                <span class="info-label">Nom :</span>
+                <span class="info-value">#{userBean.user.nom}</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Prénom :</span>
+                <span class="info-value">#{userBean.user.prenom}</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Email :</span>
+                <span class="info-value">#{userBean.user.email}</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Âge :</span>
+                <span class="info-value">#{userBean.user.age} ans</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Téléphone :</span>
+                <span class="info-value">#{userBean.user.telephone}</span>
+            </div>
+        </div>
+        
+        <div class="button-group">
+            <h:form>
+                <h:commandButton value="Nouvelle inscription" 
+                                action="#{userBean.reset}" 
+                                styleClass="btn-back"/>
+            </h:form>
+        </div>
+    </div>
+</h:body>
+</html>
